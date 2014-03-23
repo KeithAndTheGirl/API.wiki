@@ -46,7 +46,9 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 * **showid** `integer` the unique id for the show
 * **explicit** `integer` (optional) Whether or not to include explicit pictures in the results. 1=yes, 0=no. Default is not to include explicit pictures.
 
-Example request: http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026&explicit=1
+#### Example requests
+* http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026
+* http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026&explicit=1
 
 ### Returns
 * **notes** `string` show notes meant to be displayed as bullet points with a bullet point for each new line.
@@ -119,14 +121,51 @@ An array of details for each of the series
 ### Expect
 * HTTP 200 (ok)
 
+## /shows/list/
+Returns a list of all shows for a series. Can be limited by showid and episode number.
 
+VIP shows don’t list guests, show notes, and pictures in the typical way the main show does. So, you won’t see any guest information or pictures. This is normal. I’m working on fixing this for Danny so he could add show details for VIP episodes.
 
+The recommended method of requesting a limited number of shows would be to use the “number” GET parameter. That’ll return results in the correct chronological order. Although ShowId would most likely return shows in chronological order, some shows newer shows have showid’s that are smaller than older shows.
 
+The ShowId and Number parameters can be combined in the same request but it would be unusual to do so.
 
+### Request GET
+* **shownameid** `integer` the unique id for the series you’d like to lookup.
+* **showid** `integer` (optional) Returns shows greater than and equal to the showid.
+* **number** `integer` (optional) Returns shows greater than and equal to the episode number.
 
+#### Example request
+* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1 (warning: large results)
+* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1&number=1900
+* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1&showid=2984
 
+### Returns
+An unnamed array of information for each of the shows requested
 
+* **ShowId** `integer` the unique id for a specific episode.
+* **Number** `integer` the episode number of the series.
+* **title** `string` episode title.
+* **PreviewUrl** `string` when it’s there, it’ll be a YouTube video.
+* **FileUrl** `string` the url of the media (mp3) to download.
+* **Length** `integer` amount of time in seconds for the media (FileUrl)
+* **FileSize** `integer` the media (FileUrl) file size in bytes.
+* **Type** `integer` 0=audio 1=video
+* **Public** `boolean` Whether or not this is available to the general * **public (non-vip). Since this is the recent, they’ll almost certainly all be true.
+* **Timestamp** `unixtime` The date/time ET when the show was posted.
+* **showNameId** `integer` link back to the show name
+* **Guests** `array` An array of guests appearing on the show. This will always be included even if it’s empty.
 
+#### Guests `array`
+* **Data** `integer` Ignore.
+* **ShowGuestId** `integer` The unique id for the guest.
+* **RealName** `string` The name to display for the guest. This can be a nickname or a proper name so don’t try to parse it.
+* **Description** `string` credits and general information about the guest.
+* **PictureFilename** `string` ignore.
+* **Url1** `string` A url credit for the guest. Can be their Facebook, Twitter,  personal website or something similar.
+* **Url2** `string` Another url for the guest.
+* **PictureUrl** `string` The url to a thumbnail sized picture of the guest with a maximum of 150px on either size. Note: this isn’t a square picture. It just has a maximum of 150 on any given side.
+* **PictureUrlLarge** `string` The url to a large version of the guest picture with a maximum of 600px on any given side.
 
-
-
+### Expect
+* HTTP 200 (ok)
