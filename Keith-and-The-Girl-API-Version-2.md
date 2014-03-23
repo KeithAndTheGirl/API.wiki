@@ -1,7 +1,7 @@
 # Overview
 To use SSL, use the www domain prefix. For all other requests, use app domain prefix.
-SSL: https://www.keithandthegirl.com/api/v2/
-Normal:  http://app.keithandthegirl.com/api/v2/
+* SSL: https://www.keithandthegirl.com/api/v2/
+* Normal:  http://app.keithandthegirl.com/api/v2/
 
 The forward slash at the end of each URL is important.
 
