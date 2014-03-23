@@ -103,6 +103,12 @@ An array of the following is returned for each show
 ## /shows/series-overview/
 Gets information on the different KATG series (KATG main shows plus VIP spin-offs).
 
+EpisodeCount may be confusing. Some episodes are missing from the show listings causing the EpisodeCount not to match the episode number. For example, Keith and The Girl is up to episode *number* 1946 but, for various reasons, there are only 1940 episodes being returned by the API.
+
+This is also the case for Super Hang but it will be cleared up when Hang Out with Me and Super Hang are combined.
+
+To help clear up the confusion, I added EpisodeNumberMax so you'll know the latest episode number as well as how many episodes there are with EpisodeCount.
+
 Names can be confusing here because years ago I created a bad naming convention with a table called `ShowName`. In your head, replace the name `ShowName` with “series” and you’ll understand the data. The `ShowName` table lists the details for a series, spin-off or bonus show. It was a mistake to call it `ShowName`. It should have been something like Series and `SeriesId`. Instead, we have to live with this goofy terminology.
 
 ### Returns
@@ -118,6 +124,7 @@ An array of details for each of the series
 * **ForumUrl** `string` The url to the root of the forum for this series.
 * **PreviewUrl** `string` The url to a preview for the series. This is currently only used with KATGtv as a YouTube video.
 * **EpisodeCount** `integer` The number of episodes in the series.
+* **EpisodeNumberMax** `integer` The highest episode number in the series.
 
 ### Expect
 * HTTP 200 (ok)
