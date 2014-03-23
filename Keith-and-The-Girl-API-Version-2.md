@@ -97,3 +97,36 @@ An array of the following is returned for each show
 
 ### Expect
 * HTTP 200 (ok)
+
+## /shows/series-overview/
+Gets information on the different KATG series (KATG main shows plus VIP spin-offs).
+
+Names can be confusing here because years ago I created a bad naming convention with a table called `ShowName`. In your head, replace the name `ShowName` with “series” and you’ll understand the data. The `ShowName` table lists the details for a series, spin-off or bonus show. It was a mistake to call it `ShowName`. It should have been something like Series and `SeriesId`. Instead, we have to live with this goofy terminology.
+
+### Returns
+An array of details for each of the series
+
+* **ShowNameId** `integer` the unique id for a ShowName (A.K.A. "series").
+* **Name** `string` the name or title for a series.
+* **Prefix** `string` An abbreviation which can be used when several shows are listed together..
+* **VIP** `boolean` Whether or not this series is primarily VIP only.
+* **SortOrder** `integer` A sort order used when displaying the series in a list.
+* **Description** `string` The series description.
+* **CoverImageUrl** `string` The url to use for the series. Around 600px large.
+* **ForumUrl** `string` The url to the root of the forum for this series.
+* **PreviewUrl** `string` The url to a preview for the series. This is currently only used with KATGtv as a YouTube video.
+
+### Expect
+* HTTP 200 (ok)
+
+
+
+
+
+
+
+
+
+
+
+
