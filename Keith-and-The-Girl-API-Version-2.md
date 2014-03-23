@@ -25,3 +25,75 @@ Any improvements will likely happen with this URL and the return values should r
 ### Expect
 * HTTP 200 (ok)
 
+
+## /feed/live/
+
+Responds with whether the show is currently broadcasting a live event or not.
+
+### Returns
+* **broadcasting** `boolean` true if there is a live show broadcasting over the feed.
+
+### Expect
+* HTTP 200 (ok)
+
+## /shows/details/
+
+Gets the notes, pictures and forum thread URL of a specific show. Request a show based on the `showid`.
+
+Some images have descriptions but not all of them do. To accommodate this, the title and description of an image can be combined to create the caption for the image. When both the title and description are available, you can display the caption like “title: description”. When only the title or description is available, just display that as it is.
+
+### Request GET
+* **showid** `integer` the unique id for the show
+* **explicit** `integer` (optional) Whether or not to include explicit pictures in the results. 1=yes, 0=no. Default is not to include explicit pictures.
+
+Example request: http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026&explicit=1
+
+### Returns
+* **notes** `string` show notes meant to be displayed as bullet points with a bullet point for each new line.
+* **forum_url** `string` url for the forum post
+* **images** `array` images from the show
+
+#### images `array`
+* **media_url** `string` url for the full sized image
+* **title** `string` title for the picture
+* **description** `string` description that isn’t always used.
+* **explicit** `boolean` whether or not this picture is explicit NSFW or NSFL
+
+### Expect
+* HTTP 200 (ok)
+* HTTP 404 (not found) -- Not implemented yet.
+
+## /shows/recent/
+Get the 10 most recent shows typically used to show the free episodes that aren’t behind the VIP paywall.
+
+The return is an overview of an episode with incomplete information on the show and the title. For complete show details, take the `showid` and lookup shows/details.
+
+## Returns
+An array of the following is returned for each show
+
+* **ShowId** `integer` the unique id for a specific episode.
+* **Number** `integer` the episode number of the series.
+* **title** `string` episode title.
+* **PreviewUrl** `string` when it’s there, it’ll be a YouTube video.
+* **FileUrl** `string` the url of the media (mp3) to download.
+* **Length** `integer` amount of time in seconds for the media (FileUrl)
+* **FileSize** `integer` the media (FileUrl) file size in bytes.
+* **Type** `integer` 0=audio 1=video
+* **Public** `boolean` Whether or not this is available to the general * **public (non-vip). Since this is the recent, they’ll almost certainly all be true.
+* **Timestamp** `unixtime` The date/time ET when the show was posted.
+* **showNameId** `integer` link back to the show name
+* **Guests** `array` An array of guests appearing on the show. This will always be included even if it’s empty.
+
+#### Guests `array`
+* **Data** `integer` Ignore.
+* **ShowGuestId** `integer` The unique id for the guest.
+* **RealName** `string` The name to display for the guest. This can be a nickname or a proper name so don’t try to parse it.
+* **Description** `string` credits and general information about the guest.
+* **PictureFilename** `string` ignore.
+* **Url1** `string` A url credit for the guest. Can be their Facebook, Twitter,  personal website or something similar.
+* **Url2** `string` Another url for the guest.
+* **PictureUrl** `string` The url to a thumbnail sized picture of the guest with a maximum of 150px on either size. Note: this isn’t a square picture. It just has a maximum of 150 on any given side.
+* **PictureUrlLarge** `string` The url to a large version of the guest picture with a maximum of 600px on any given side.
+
+### Expect
+* HTTP 200 (ok)
