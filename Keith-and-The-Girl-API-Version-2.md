@@ -117,6 +117,7 @@ An array of details for each of the series
 * **CoverImageUrl** `string` The url to use for the series. Around 600px large.
 * **ForumUrl** `string` The url to the root of the forum for this series.
 * **PreviewUrl** `string` The url to a preview for the series. This is currently only used with KATGtv as a YouTube video.
+* **EpisodeCount** `integer` The number of episodes in the series.
 
 ### Expect
 * HTTP 200 (ok)
