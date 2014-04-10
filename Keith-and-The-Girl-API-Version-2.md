@@ -44,7 +44,7 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 
 ### Request GET
 * **showid** `integer` the unique id for the show
-* **explicit** `integer` (optional) Whether or not to include explicit pictures in the results. 1=yes, 0=no. Default is not to include explicit pictures.
+* **explicit** `integer` (optional) Whether or not to include explicit pictures in the results. 1=yes, 0=no. Default is not to include explicit pictures. Both request will return the explicit warning thumbnail but a request of 0 will return a picture that has a notice to visit the website to view it.
 
 #### Example requests
 * http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026
@@ -56,10 +56,13 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 * **images** `array` images from the show
 
 #### images `array`
-* **media_url** `string` url for the full sized image
+* **pictureid** `integer` the unique id for this image.
 * **title** `string` title for the picture
 * **description** `string` description that isn’t always used.
 * **explicit** `boolean` whether or not this picture is explicit NSFW or NSFL
+* **displayorder** `integer` The order to display these pictures in (starting from 1). The returned array will have pictures listed in the correct order so enumeration from 1-to-upper should work well.
+* **media_url** `string` url for the full sized image
+* **media_url_thumb** `string` url for a smaller thumbnail sized image while maintaining the same ratio.
 
 ### Expect
 * HTTP 200 (ok)
