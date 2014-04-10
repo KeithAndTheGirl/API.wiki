@@ -62,7 +62,6 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 * **explicit** `boolean` whether or not this picture is explicit NSFW or NSFL
 * **displayorder** `integer` The order to display these pictures in (starting from 1). The returned array will have pictures listed in the correct order so enumeration from 1-to-upper should work well.
 * **media_url** `string` url for the full sized image
-* **media_url_thumb** `string` url for a smaller thumbnail sized image while maintaining the same ratio.
 
 ### Expect
 * HTTP 200 (ok)
