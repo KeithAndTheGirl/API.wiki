@@ -53,6 +53,7 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 ### Returns
 * **notes** `string` show notes meant to be displayed as bullet points with a bullet point for each new line.
 * **forum_url** `string` url for the forum post
+* **preview_url** `string` url for the preview media. Can be YouTube video or direct MP4/MP3 file.
 * **images** `array` images from the show
 
 #### images `array`
