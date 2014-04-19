@@ -180,3 +180,25 @@ An unnamed array of information for each of the shows requested
 
 ### Expect
 * HTTP 200 (ok)
+
+
+## /vip/authenticateuser
+
+Used to authenticate a VIP member and get the data needed to set the login cookies so the requests for VIP restricted files can be authenticated properly. The application will need to send the following two cookies: **KatgVip_uid** and **KatgVip_key**
+
+NOTE: This information **must** be POSTed over a secure connection. Use https://www.keithandthegirl.com
+
+### Request POST
+* **email** `string` The VIP email address associated with this member.
+* **password** `string` The VIP password to authenticate the member with.
+
+### Returns
+* **error** `boolean` whether or not the login was successful.
+* **message** `string` a message to display to the user. This should always be displayed if it's a non-empty string. This will show the reason for the error, if it's a failed login attempt. It also shows a success message, if it's a successful attempt. It'll useful for sending messages like "Your subscription will expire in X days." or other notice to VIPers when there's a successful login.
+* **Email** `string` The email address of the logged in member. This will likely be the same as the email used to sign in.
+* **KatgVip_uid** `integer` The VIP member user ID. This exact field name and value needs to be set as a cookie when requesting VIP files.
+* **KatgVip_key** `string` The VIP member key. This exact field name and value needs to be set as a cookie when requesting VIP files.
+
+### Expect
+* HTTP 200 (ok)
+
