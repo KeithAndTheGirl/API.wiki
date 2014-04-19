@@ -6,3 +6,4 @@
 * [/shows/recent/](https://github.com/KeithAndTheGirl/API/wiki/Keith-and-The-Girl-API-Version-2#showsrecent) - Get the 10 most recent shows typically used to show the free episodes that aren’t behind the VIP paywall.
 * [/shows/series-overview/](https://github.com/KeithAndTheGirl/API/wiki/Keith-and-The-Girl-API-Version-2#showsseries-overview) - Gets information on the different KATG series (KATG main shows plus VIP spin-offs).
 * [/shows/list/](https://github.com/KeithAndTheGirl/API/wiki/Keith-and-The-Girl-API-Version-2#showslist) - Returns a list of all shows for a series.
+* [/vip/authenticateuser/](https://github.com/KeithAndTheGirl/API/wiki/Keith-and-The-Girl-API-Version-2#vipauthenticateuser) - Authenticates a VIP member and gives you login cookies to request VIP content.
