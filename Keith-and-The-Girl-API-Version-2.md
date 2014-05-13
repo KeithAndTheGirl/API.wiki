@@ -124,6 +124,9 @@ An array of details for each of the series
 * **SortOrder** `integer` A sort order used when displaying the series in a list.
 * **Description** `string` The series description.
 * **CoverImageUrl** `string` The url to use for the series. Around 600px large.
+* **CoverImageUrl-Squared** `string` This is a version of the large cover image but guaranteed to be squared and proportional.
+* **CoverImageUrl-200** `string` The cover image squared and scaled down to 200px.
+* **CoverImageUrl-100** `string` The cover image squared and scaled down to 100px. Because of the small size, the image might be framed differently. Usually it's tighter on the hosts face.
 * **ForumUrl** `string` The url to the root of the forum for this series.
 * **PreviewUrl** `string` The url to a preview for the series. This is currently only used with KATGtv as a YouTube video.
 * **EpisodeCount** `integer` The number of episodes in the series.
