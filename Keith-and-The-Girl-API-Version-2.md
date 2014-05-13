@@ -138,7 +138,7 @@ An array of details for each of the series
 ## /shows/list/
 Returns a list of all shows for a series. Can be limited by showid and episode number.
 
-VIP shows don’t list guests, show notes, and pictures in the typical way the main show does. So, you won’t see any guest information or pictures. This is normal. I’m working on fixing this for Danny so he could add show details for VIP episodes.
+VIP shows don’t list guests, show notes, and pictures in the typical way the main show does - yet. So, you won’t see any guest information or pictures - yet. This is normal. I’m working on fixing this for Danny so he could add show details for VIP episodes.
 
 The recommended method of requesting a limited number of shows would be to use the “number” GET parameter. That’ll return results in the correct chronological order. Although ShowId would most likely return shows in chronological order, some shows newer shows have showid’s that are smaller than older shows.
 
@@ -160,6 +160,8 @@ An unnamed array of information for each of the shows requested
 * **ShowId** `integer` the unique id for a specific episode.
 * **Number** `integer` the episode number of the series.
 * **title** `string` episode title.
+* **VideoFileUrl** `string` when it’s there, it’ll be an HLS video stream for VIP videos.
+* **VideoThumbnailUrl** `string` when it’s there, it’ll be the thumbnail for the VideoFileUrl video.
 * **PreviewUrl** `string` when it’s there, it’ll be a YouTube video.
 * **FileUrl** `string` the url of the media (mp3) to download.
 * **Length** `integer` amount of time in seconds for the media (FileUrl)
