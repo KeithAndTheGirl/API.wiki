@@ -46,8 +46,8 @@ Some images have descriptions but not all of them do. To accommodate this, the t
 * **explicit** `integer` (optional) Whether or not to include explicit pictures in the results. 1=yes, 0=no. Default is not to include explicit pictures. Both request will return the explicit warning thumbnail but a request of 0 will return a picture that has a notice to visit the website to view it.
 
 #### Example requests
-* http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026
-* http://app.keithandthegirl.com/api/v2/shows/details/?showid=3026&explicit=1
+* https://www.keithandthegirl.com/api/v2/shows/details/?showid=3026
+* https://www.keithandthegirl.com/api/v2/shows/details/?showid=3026&explicit=1
 
 ### Returns
 * **notes** `string` show notes meant to be displayed as bullet points with a bullet point for each new line.
@@ -149,9 +149,9 @@ The ShowId and Number parameters can be combined in the same request but it woul
 * **number** `integer` (optional) Returns shows greater than and equal to the episode number.
 
 #### Example request
-* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1 (warning: large results)
-* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1&number=1900
-* http://app.keithandthegirl.com/api/v2/shows/list/?shownameid=1&showid=2984
+* https://www.keithandthegirl.com/api/v2/shows/list/?shownameid=1 (warning: large results)
+* https://www.keithandthegirl.com/api/v2/shows/list/?shownameid=1&number=1900
+* https://www.keithandthegirl.com/api/v2/shows/list/?shownameid=1&showid=2984
 
 ### Returns
 An unnamed array of information for each of the shows requested
