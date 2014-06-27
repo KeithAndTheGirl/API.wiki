@@ -166,7 +166,7 @@ An unnamed array of information for each of the shows requested
 * **Length** `integer` amount of time in seconds for the media (FileUrl)
 * **FileSize** `integer` the media (FileUrl) file size in bytes.
 * **Type** `integer` 0=audio 1=video
-* **Public** `boolean` Whether or not this is available to the general * **public (non-vip). Since this is the recent, they’ll almost certainly all be true.
+* **Public** `boolean` Whether or not this is available to the general * **public** = not a VIP restricted show. For KATG main show, the 10 most recent shows should be the only ones that return as public. VIP only shows (like What's My Name) should return all as non-public or "0". Other shows, like Hang Out With Me, could return a mix of public and non-public episodes.
 * **Timestamp** `unixtime` The date/time ET when the show was posted.
 * **showNameId** `integer` link back to the show name
 * **Guests** `array` An array of guests appearing on the show. This will always be included even if it’s empty.
