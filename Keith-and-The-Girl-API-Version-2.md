@@ -214,7 +214,7 @@ This is a fail-safe method of resetting the app in case there is bad data stuck 
 pseudo code
 ````
 my-force-refresh-date = saved-settings('cache-force-refesh');
-new-force-refresh-date = make-http-request('cache-force-refesh');
+new-force-refresh-date = make-http-request('cache-force-refesh-API-endpoint');
 
 if (my-force-refresh-date is empty OR 
     my-force-refresh-date is older than than new-force-refresh-date) then
