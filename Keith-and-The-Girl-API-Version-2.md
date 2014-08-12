@@ -206,3 +206,30 @@ NOTE: This information **must** be POSTed over a secure connection. Use https://
 ### Expect
 * HTTP 200 (ok)
 
+
+## /cache/force-refresh
+
+This is a fail-safe method of resetting the app in case there is bad data stuck in the cache due to invalid information in the API. The endpoint will return a date. If this date is newer than the one you have stored, or you don't have a date stored yet, store the new date and delete all the API cache and pull in all new information. 
+
+pseudo code
+````
+my-force-refresh-date = saved-settings('cache-force-refesh');
+new-force-refresh-date = make-http-request('cache-force-refesh');
+
+if (my-force-refresh-date is empty OR 
+    my-force-refresh-date is older than than new-force-refresh-date) then
+
+    delete-all-cache;
+    save-setting('cache-force-refresh', my-force-refresh-date);
+
+end if
+````
+
+### Request GET
+no parameters required.
+
+### Returns
+* **date** `unixtime` The date when the last refresh request was made. If this is newer than the date you have stored, delete your cache.
+
+### Expect
+* HTTP 200 (ok)
