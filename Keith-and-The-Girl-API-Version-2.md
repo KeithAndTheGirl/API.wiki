@@ -145,8 +145,11 @@ The ShowId and Number parameters can be combined in the same request but it woul
 
 ### Request GET
 * **shownameid** `integer` the unique id for the series you’d like to lookup.
-* **showid** `integer` (optional) Returns shows greater than and equal to the showid.
+* **showid** `integer` (optional) Returns shows greater than and equal to the showid. NOT compatible with `limit`.
 * **number** `integer` (optional) Returns shows greater than and equal to the episode number.
+* **limit** `integer` (optional) Limits the results to the number requested. NOT compatible with `showid`.
+
+A note about `limit`: It will return the requested records but, if an episode is missing from the sequence, it'll still return the number of records requested. Given a sequence of 1,3,4,5, a request of 3 records, starting from number 1, will return 1,3,4. 
 
 #### Example request
 * https://www.keithandthegirl.com/api/v2/shows/list/?shownameid=1 (warning: large results)
