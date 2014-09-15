@@ -149,7 +149,7 @@ The ShowId and Number parameters can be combined in the same request but it woul
 * **number** `integer` (optional) Returns shows greater than and equal to the episode number.
 * **limit** `integer` (optional) Limits the results to the number requested. NOT compatible with `showid`.
 
-A note about `limit`: It will return the requested records but, if an episode is missing from the sequence, it'll still return the number of records requested. Given a sequence of 1,3,4,5, a request of 3 records, starting from number 1, will return 1,3,4. 
+A note about `limit`: It will return the requested records but, if an episode is missing from the sequence, it'll return the range expected. Given a sequence of 1,3,4,5, a request of `limit` 3 , starting from number 1, will return 1,3. I add `limit` to `number` and use the result as the max number in the SQL command. So, if episode 2 is missing, you'll still get records 1-3 but without 2. So, that'll be 2 records, instead of the expected 3 records.
 
 #### Example request
 * https://www.keithandthegirl.com/api/v2/shows/list/?shownameid=1 (warning: large results)
