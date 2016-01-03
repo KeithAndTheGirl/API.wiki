@@ -139,7 +139,7 @@ Returns a list of all shows for a series. Can be limited by showid and episode n
 
 VIP shows don’t list guests, show notes, and pictures in the typical way the main show does - yet. So, you won’t see any guest information or pictures - yet. This is normal. I’m working on fixing this for Danny so he could add show details for VIP episodes.
 
-The recommended method of requesting a limited number of shows would be to use the “number” GET parameter. That’ll return results in the correct chronological order. Although ShowId would most likely return shows in chronological order, some shows newer shows have showid’s that are smaller than older shows.
+The recommended method of requesting a limited number of shows would be to use the “number” GET parameter. That’ll return results in the correct chronological order. Although ShowId would most likely return shows in chronological order, some shows have showid’s that are out of order.
 
 The ShowId and Number parameters can be combined in the same request but it would be unusual to do so.
 
@@ -171,7 +171,7 @@ An unnamed array of information for each of the shows requested
 * **Type** `integer` 0=audio 1=video
 * **Public** `boolean` Whether or not this is available to the general * **public** = not a VIP restricted show. For KATG main show, the 10 most recent shows should be the only ones that return as public. VIP only shows (like What's My Name) should return all as non-public or "0". Other shows, like Hang Out With Me, could return a mix of public and non-public episodes.
 * **Timestamp** `unixtime` The date/time ET when the show was posted.
-* **showNameId** `integer` link back to the show name
+* **ShowNameId** `integer` link back to the show name
 * **Guests** `array` An array of guests appearing on the show. This will always be included even if it’s empty.
 
 #### Guests `array`
