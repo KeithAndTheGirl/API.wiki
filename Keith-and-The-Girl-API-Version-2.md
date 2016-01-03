@@ -77,7 +77,7 @@ An array of the following is returned for each show
 
 * **ShowId** `integer` the unique id for a specific episode.
 * **Number** `integer` the episode number of the series.
-* **title** `string` episode title.
+* **Title** `string` episode title.
 * **PreviewUrl** `string` when it’s there, it’ll be a YouTube video.
 * **FileUrl** `string` the url of the media (mp3) to download.
 * **Length** `integer` amount of time in seconds for the media (FileUrl)
